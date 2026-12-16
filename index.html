@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>WOVE benchmark</title>
+<meta name="description" content="WOVE: a diagnostic benchmark of intent understanding through natural interaction for embodied agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#363636;--head:#222;--mute:#666;--line:#dbdbdb;--soft:#f5f5f5;--hit:#2468b8;--bar:#b5bcc6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Noto Sans","Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+section,header,footer{padding:clamp(28px,3.6vw,48px) 16px}
+.in{max-width:960px;margin:auto}.wide{max-width:1180px;margin:auto}
+h1,h2,h3{color:var(--head);text-align:center;line-height:1.2;text-wrap:balance;margin:0 0 16px}
+h1{font-size:clamp(40px,5vw,54px);margin:0 0 6px}
+.sub{font-size:clamp(21px,2.5vw,29px);line-height:1.3;text-align:center;margin:0 auto 22px;max-width:900px;text-wrap:balance}
+h2{font-size:clamp(25px,2.8vw,32px)}h3{font-size:20px}
+p{margin:0 0 14px}.c{text-align:center}.mute{color:var(--mute)}.small{font-size:15px}
+a{color:var(--hit)}
+.authors{font-size:18px;line-height:1.7;max-width:860px;margin:0 auto 6px;text-wrap:balance}.authors span,.affil span{white-space:nowrap}.affil{max-width:860px;margin:0 auto;color:var(--mute);font-size:16px;text-wrap:balance}.affil span{margin:0 7px}sup{font-size:.68em;line-height:0;margin-left:1px}
+.banner{background:var(--soft);padding:22px 16px}.banner h2{margin:0;font-size:clamp(29px,3.4vw,40px);font-variant:small-caps;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.pills li,.pills a{background:#363636;color:#fff;border-radius:99px;padding:9px 20px;font-size:16px;text-decoration:none}
+.pills li:has(a){padding:0;background:none}.pills a{display:block}.pills a:hover{background:#111}.pills span{opacity:.75}
+button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:#888}button[aria-pressed=true]{background:#363636;color:#fff;border-color:#363636}
+button:focus-visible,a:focus-visible,#stage:focus-visible,summary:focus-visible{outline:3px solid #5aa9f5;outline-offset:2px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.five div{border:1px solid #0002;border-radius:6px;padding:10px;font-size:15px;line-height:1.35;display:flex;flex-direction:column;gap:8px}
+.five b{color:#222}.five img{border-radius:4px;margin-top:auto;width:100%}
+.five div:nth-child(1){background:#e9f1fb}.five div:nth-child(2){background:#fdf0e6}.five div:nth-child(3){background:#ebf5ea}.five div:nth-child(4){background:#fbf5dc}.five div:nth-child(5){background:#f4ecf8}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;text-align:center;margin:24px 0 0;line-height:1.35}
+.facts b{display:block;font-size:34px;line-height:1.15;color:#222}
+.quiz{max-width:760px;margin:auto}
+.tabs,.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 12px}.quiz .row{margin:12px 0 0}
+.say{font-size:22px;font-weight:600;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;text-align:center;margin:0 0 8px;color:#222}
+#stage{position:relative;cursor:crosshair;border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:#333;touch-action:manipulation}
+#stage img{width:100%;height:100%;object-fit:cover;user-select:none}#stage svg{position:absolute;inset:0;width:100%;height:100%}
+#verdict{margin:12px 0 8px;font-weight:600;text-align:center;min-height:3.2em}
+.bars{display:grid;gap:7px}
+.b{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;line-height:1.2}
+.b i{display:block;height:15px;border-radius:0 4px 4px 0;background:var(--bar);min-width:2px}.b.on i{background:var(--hit)}.b b{font-weight:600;font-variant-numeric:tabular-nums}
+.find{display:grid;gap:20px}.find article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px;align-items:center}
+.exs{display:flex;gap:14px;justify-content:center}.exs figure{margin:0;flex:0 1 420px;min-width:0}.ph{position:relative}.ph img{display:block;width:100%;height:auto;border-radius:6px}.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph .gt,.ph .pr{fill:none;stroke-width:2.5px;vector-effect:non-scaling-stroke}.ph .gt{stroke:#4db8ff;stroke-width:4px}.ph .pr{stroke:#ff3b30;stroke-dasharray:6 3}
+.exs figcaption{font-size:14.5px;line-height:1.4;text-align:center;margin-top:8px}.exs figcaption b{display:block}.no b{color:#c0271d}.ok b{color:#17713a}.find .exn{text-align:center;font-size:13px;margin:8px 0 0}
+.k{display:inline-block;width:22px;height:13px;border:3px solid #4db8ff;margin:0 7px 0 18px;vertical-align:-1px}.k.pr{border:2px dashed #ff3b30}
+.find article{border:1px solid var(--line);border-radius:6px;padding:20px}.find h3{text-align:left;margin-bottom:8px}.find p{font-size:16px}
+.steps{border:1px solid var(--line);border-radius:6px;padding:24px 20px 10px;margin-bottom:20px}.steps h3{font-size:24px}
+.sts{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr) 84px minmax(0,1fr);gap:10px;align-items:center;margin:18px 0}
+.st h4{margin:0 0 8px;font-size:16px;text-align:center;color:#222}.st img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}.st p{text-align:center;margin:8px 0 0}.st .q{font-size:16px}.st .v{font-size:15px;color:var(--mute)}.st .v b{display:block;font-size:38px;line-height:1.1;color:#222}.st.win .v b{color:var(--hit)}
+mark{background:#ffe9a8;color:inherit;padding:1px 3px;border-radius:3px}
+.ar{text-align:center;font-size:14px;line-height:1.2;color:var(--mute)}.ar b{display:block;font-size:20px;color:#444}.ar.big b{font-size:27px;color:var(--hit)}.ar::after{content:"→";display:block;font-size:30px;line-height:1;color:#888}
+.take{font-size:19px;font-weight:600;color:#222;text-wrap:balance}
+.cams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{margin:0}figure img{border-radius:6px;width:100%}figcaption{font-size:15px;text-align:center;margin-top:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}
+th,td{padding:8px 12px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}th{border-bottom:2px solid #999}
+th:first-child,td:first-child{text-align:left}th button{border:0;background:none;padding:6px 4px}th[aria-sort] button{color:var(--hit)}
+tr.prop{background:#fffbeb}tr.open{background:#f4f9ff}td.best{font-weight:700;color:#111;text-decoration:underline;text-underline-offset:3px}
+.key{display:inline-block;width:14px;height:14px;border:1px solid #bbb;vertical-align:-2px;margin:0 5px 0 12px}
+.y{color:#1a7f3c}.o{color:#9a5b00}.x{color:#b3261e}.cmp td:not(:first-child){font-size:20px;line-height:1.2}.cmp small{display:block;font-weight:400;font-size:13px;color:var(--mute);white-space:normal;line-height:1.25}
+.cmp th{vertical-align:top;padding:8px 6px}.cmp thead tr:first-child th[colspan]{border-bottom:1px solid #999}.cmp tr>:nth-child(7):is(td),.cmp thead tr:last-child th:nth-child(6),.cmp thead tr:first-child th:nth-child(3){border-left:1px solid var(--line)}.cmp .ours td{background:#eef6ff}.cmp thead tr:last-child th:first-child{text-align:center}.key2 span{font-size:18px;margin:0 3px 0 12px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:13px 0}
+pre{overflow-x:auto;background:var(--soft);padding:18px;font-size:14px;line-height:1.5;margin:0}
+footer{background:var(--soft);text-align:center;font-size:15px}
+@media(max-width:800px){.five{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.five div{flex:0 0 240px;scroll-snap-align:start}.find article,.sts{grid-template-columns:minmax(0,1fr)}.exs{flex-direction:column;align-items:center}.exs figure{flex:none;width:100%}.ar::after{content:"↓"}.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 28px}}
+@media(max-width:600px){.cmp small{display:none}.cite{display:block}.b{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.8em;font-size:14px}th,td{padding:8px 6px;font-size:14px}.tabs button{padding:10px 14px}.cams{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="in c">
+  <h1>WOVE</h1>
+  <p class="sub">Which Object Do You Mean? A Diagnostic Benchmark of Intent Understanding through Natural Interaction for Embodied Agents</p>
+  <p class="authors"><span>Debesh Subhendu Biswas<sup>1</sup></span>, <span>Hilton Raj<sup>1</sup></span>, <span>Vishnuram AV<sup>1</sup></span>, <span>Haopeng Chen<sup>2</sup></span>, <span>Zheda Mai<sup>3</sup></span>, <span>Mason James<sup>2</sup></span>, <span>Jinsu Yoo<sup>1</sup></span>, <span>Zanming Huang<sup>1</sup></span>, <span>Qinqian Lei<sup>4</sup></span>, <span>Yihao Ai<sup>4</sup></span>, <span>Andrew Nguyen<sup>2</sup></span>, <span>Ke Zhang<sup>5</sup></span>, <span>Lu Xia<sup>5</sup></span>, <span>Min Sun<sup>5</sup></span>, <span>Richard Kim<sup>5</sup></span>, <span>Cheng-Hao Kuo<sup>5</sup></span>, <span>Robby T. Tan<sup>4</sup></span>, <span>Wei-Lun Chao<sup>1</sup></span>, <span>Bo Wang<sup>2</sup></span></p>
+  <p class="affil"><span><sup>1</sup>Boston University</span> <span><sup>2</sup>University of Mississippi</span> <span><sup>3</sup>The Ohio State University</span> <span><sup>4</sup>National University of Singapore</span> <span><sup>5</sup>Amazon</span></p>
+  <ul class="pills"><li>Paper <span>(soon)</span></li><li>Code <span>(soon)</span></li><li>Dataset <span>(soon)</span></li><li><a href="#try">Try it</a></li><li><a href="#leaderboard">Leaderboard</a></li></ul>
+</div>
+<div class="wide" style="margin-top:32px">
+  <div class="five" id="five"></div>
+  <p class="c small" style="margin:12px auto 0;max-width:860px">The five WOVE tracks. Within each scene, the tracks share the same intended object but vary the request, the pointing cue, or what the executor can see.</p>
+</div></header>
+
+<section style="padding-top:0"><div class="in">
+  <h2>Introduction</h2>
+  <p>We study intent understanding with the goal of developing on-demand physical assistants. While typical vision-language tasks rely on detailed verbal instructions, natural human requests combine speech and gestures. Intended objects may also lie outside the assistant’s current view, requiring it to recognize when to turn or move to locate them.</p>
+  <p>We introduce <b>WOVE</b> (Which Object? Visible to the Executor?), a diagnostic benchmark for identifying intended objects. It comprises <b>1,250</b> instructor-executor interactions across <b>250</b> scenes, with controlled variations in instruction detail, pointing cues, and target visibility enabling matched comparisons within each scene.</p>
+  <p>Evaluations of open-source and proprietary vision-language models (VLMs) reveal sharp performance drops when pointing is needed to resolve verbal ambiguity. Models also frequently fail to recognize out-of-view targets. Both issues persist with higher reasoning effort, which offers modest gains at a much higher inference cost.</p>
+</div></section>
+
+<section id="try" style="padding-top:0"><div class="in">
+  <h2>Can you tell which object they mean?</h2>
+  <div class="quiz">
+    <div class="tabs" id="tabs" role="group" aria-label="Choose a track"></div>
+    <p class="c small mute" style="margin:0" id="tn"></p>
+    <p class="say" id="say"></p>
+    <div id="stage" tabindex="0" role="application" aria-label="Scene from the executor's chest camera. Click the intended object, or move the marker with the arrow keys and press Enter."><img id="pic" alt=""><svg id="ov" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <div class="row"><button id="nv">Not visible</button><button id="next">Next track</button><span class="mute small" id="score"></span></div>
+    <p id="verdict" aria-live="polite"></p>
+    <div class="bars" id="qbars"></div>
+  </div>
+</div></section>
+
+<div class="banner"><h2>WOVE Benchmark</h2></div>
+
+<section><div class="in">
+  <h2>Overview</h2>
+  <p>Each scene is recorded under five instruction tracks, so that tracks can be compared pairwise. Every scene contains at least one distractor from the same category as the target, so the words in T2 and T3 cannot tell the target apart on their own. Only the pointing gesture can. In T5, the target is outside the executor’s field of view, and the correct response is that it is not visible.</p>
+  <div class="facts" id="facts"></div>
+</div></section>
+
+<section id="compare" style="padding-top:0"><div class="in">
+  <h2>Comparison with related benchmarks</h2>
+  <p>Related benchmarks do not combine actual instructor-executor interactions with controlled variations in instruction, spatial configuration, and target visibility. The controlled variations in WOVE change the target, the executor’s position, or the number of distractors within a scene.</p>
+  <p class="c small key2"><span class="y">✓</span> Direct test <span class="o">△</span> Documented overlap, but the full condition or matched comparison is not tested <span class="x">✕</span> No documented counterpart</p>
+  <div class="scroll"><table class="cmp"><thead><tr><th rowspan="2" scope="col">Benchmark</th><th colspan="5" scope="colgroup">Track coverage</th><th colspan="3" scope="colgroup">Controlled variations</th></tr>
+<tr><th scope="col">T1<small>Language only</small></th><th scope="col">T2<small>Object name + pointing</small></th><th scope="col">T3<small>Context + pointing</small></th><th scope="col">T4<small>Partial occlusion</small></th><th scope="col">T5<small>Out of view</small></th><th scope="col">Target<small>A/B</small></th><th scope="col">Position<small>Executor</small></th><th scope="col">Distractors<small>Count</small></th></tr></thead><tbody>
+<tr><td><b>YouRefIt</b> <span class="mute cite">Chen et al., 2021</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td></tr>
+<tr><td><b>CAESAR</b> <span class="mute cite">Islam et al., 2022</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td></tr>
+<tr><td><b>RefEgo</b> <span class="mute cite">Kurita et al., 2023</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td></tr>
+<tr><td><b>EgoPoint-Ground</b> <span class="mute cite">Li et al., 2026</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td></tr>
+<tr><td><b>Refer360</b> <span class="mute cite">Islam et al., 2026</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td><td class="o"><span role="img" aria-label="Documented overlap">△</span></td><td class="x"><span role="img" aria-label="No documented counterpart">✕</span></td></tr>
+<tr class=ours><td><b>WOVE</b> <span class="mute cite">ours</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td><td class="y"><span role="img" aria-label="Direct test">✓</span></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <h2>Four synchronized views</h2>
+  <p class="c">We use the executor’s chest-camera view as a proxy for an assistant’s onboard view and for the primary evaluation.</p>
+  <div class="row" id="ctabs" role="group" aria-label="Choose a track for the camera views"></div>
+  <div class="cams" id="cams"></div>
+</div></section>
+
+<div class="banner"><h2>Experiments</h2></div>
+
+<section id="leaderboard"><div class="in">
+  <h2>Leaderboard</h2>
+  <p>Primary chest-view evaluation (%) on 250 scenes per track. Models receive the annotated keyframe and the instruction transcript. T1–T4 report localization success at IoU ≥ 0.25, and T5 reports correct “not visible” responses. The best score in each column is underlined. Click a column to sort.</p>
+  <div class="row" id="filt" role="group" aria-label="Filter models"></div>
+  <p class="c small"><span class="key" style="background:#fff3c4"></span>Proprietary<span class="key" style="background:#dcebfd"></span>Open-source</p>
+  <div class="scroll"><table><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wide">
+  <h2>Key findings</h2>
+  <article class="steps">
+    <h3>Open-source VLMs follow the words and make little use of the gesture</h3>
+    <p class="c">We swap the instruction or the frame between takes of the same scene. Results are for Qwen3-VL 235B on 250 scenes.</p>
+    <div class="sts">
+      <div class="st"><h4>Object name, no pointing</h4><img src="img/t1.jpg" alt="The instructor stands still behind the table"><p class="q">“Can you shut down <mark>that laptop</mark>?”</p><p class="v"><b>32.4%</b> success</p></div>
+      <div class="ar"><b>+5.6</b><span>points</span></div>
+      <div class="st"><h4>Object name + pointing</h4><img src="img/t2.jpg" alt="The instructor points at a laptop"><p class="q">“Can you shut down <mark>that laptop</mark>?”</p><p class="v"><b>38.0%</b> success</p></div>
+      <div class="ar big"><b>+29.2</b><span>points</span></div>
+      <div class="st win"><h4>Full description + pointing</h4><img src="img/t2.jpg" alt="The instructor points at a laptop"><p class="q">“Can you shut down <mark>the silver laptop</mark>?”</p><p class="v"><b>67.2%</b> success</p></div>
+    </div>
+    <p class="c take">Describing the object in full helps a lot, while adding the pointing gesture to the same words barely helps.</p>
+    <!-- <p class="c small mute">Scores cover all 250 scenes; the photos show one example. The four other open models we tested this way show the same pattern.</p> -->
+  </article>
+  <p class="c small exkey"><span class="k gt"></span>Intended object <span class="k pr"></span>Model prediction</p>
+  <div class="find" id="find"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="in"><h2>BibTeX</h2><pre>Coming soon.</pre></div></section>
+
+<footer>WOVE: Which Object? Visible to the Executor?</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const bar=(n,v,on)=>`<div class="b${on?' on':''}"><span>${n}</span><i style="width:${v}%"></i><b>${v.toFixed(1)}</b></div>`;
+const M=[ // paper Table 2
+['Claude Opus 5.5 max',1,94.0,57.2,56.8,62.0,60.4,66.1],['Claude Opus 5.5 high',1,91.6,52.8,54.4,57.2,44.4,60.1],['Claude Opus 5.5 low',1,89.2,55.2,51.6,59.2,46.0,60.2],
+['GPT-6 Astra max',1,89.6,60.0,63.2,61.2,62.8,67.4],['GPT-6 Astra high',1,88.4,61.2,64.8,62.0,61.2,67.5],['GPT-6 Astra low',1,85.6,61.2,61.2,62.8,56.0,65.4],
+['Qwen3-VL 235B',0,66.4,38.0,28.8,41.6,22.8,39.5],['Gemma 4 IT 31B',0,62.4,35.6,31.6,36.4,25.2,38.2],['Qwen3.8 27B',0,67.6,35.6,28.4,46.0,9.2,37.4],
+['Qwen3-VL 32B',0,62.4,29.6,24.0,33.6,25.6,35.0],['Qwen3.5 9B',0,60.8,34.4,23.6,34.8,0.0,30.7],['Qwen3-VL 4B',0,56.8,28.4,18.4,20.0,5.2,25.8],
+['Qwen3-VL 8B',0,52.8,28.0,21.2,22.0,4.4,25.7],['Qwen2.5-VL 7B',0,51.2,25.2,13.2,16.8,0.0,21.3],['Qwen3-VL 2B',0,46.4,26.0,14.0,12.0,0.0,19.7],['InternVL3.5 8B',0,33.2,16.8,8.8,15.2,6.8,16.2]];
+const row=n=>M.find(m=>m[0]===n);
+const T=[ // frames and target outlines from paper Figure 1 (percent of frame)
+{n:'Description, no pointing',q:'Can you shut down the silver laptop?',p:[[9.6,88.3],[14,79.6],[13,74.1],[26.6,56.7],[29.5,73],[18.7,93.5]]},
+{n:'Object name + pointing',q:'Can you shut down that laptop?',p:[[14.3,84.1],[18,78],[17.7,74.7],[32.6,55.5],[32.6,75.3],[22.1,89]]},
+{n:'Context + pointing',q:'I’m done working now. Can you shut that down?',p:[[11.5,89.5],[15.7,81.5],[15.7,76.5],[30.8,56.2],[30.4,73.5],[21.7,92.6]]},
+{n:'Partial occlusion + pointing',q:'Can you shut down the silver laptop behind the green bag?',p:[[26.7,61.8],[32.4,57.4],[32.9,73.2],[28.7,77.6],[28.5,71.9],[27.8,67.6]]},
+{n:'Out of view + pointing',q:'Can you shut down the silver laptop on your far right?',p:null}];
+
+$('five').innerHTML=T.map((k,i)=>`<div><b>T${i+1}. ${k.n}</b><span>“${k.q}”</span><img src="img/t${i+1}.jpg" alt="Executor's view for track ${i+1}"></div>`).join('');
+
+// quiz: one scene per track, faces blurred, outlines are the benchmark annotation (percent of frame)
+const Q=[{"q": "Can you pass the ceramic bowl closest to me?", "a": "Table with bowls, plates, mugs, a knife and a pan; the instructor stands at the left edge.", "p": [[29.2, 40.1], [26.5, 43.1], [27.8, 48.7], [31.7, 49.1], [34.1, 44.7], [32.5, 39.7]]}, {"q": "Could you pass me those headphones, please?", "a": "Music library; the instructor points along a counter with three sets of headphones.", "p": [[65.5, 67.1], [70.3, 70.6], [73.9, 64.4], [74.6, 48.3], [67.6, 46.3]]}, {"q": "I think that trash in your hand needs to be recycled. Could you throw it in there?", "a": "The executor holds crumpled paper; the instructor points toward a station with three bins.", "p": [[34.6, 30.9], [37.0, 49.9], [47.8, 58.3], [55.0, 48.5], [45.1, 43.1], [43.6, 27.2]]}, {"q": "Can you fold the stand behind the cardboard box for me?", "a": "Hall with folding stands and a large cardboard box; the instructor points to the left.", "p": [[25.2, 59.5], [27.9, 86.6], [35.0, 83.1], [31.6, 60.0], [27.0, 55.0]]}, {"q": "Can you pass me the bowl beside the sink?", "a": "Open dishwasher with a plate, mugs and a bowl; the instructor points past it.", "p": null}];
+let t=1,done={},cur=null;
+const inside=(x,y,p)=>{let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[c,d]=p[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)r=!r}return r};
+const near=(x,y,p)=>inside(x,y,p)||[[2,0],[-2,0],[0,3],[0,-3]].some(([a,b])=>inside(x+a,y+b,p));
+const mark=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="1.5" ry="2.67" fill="#ffd84d" stroke="#24151c" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+function show(i){t=i;cur=null;const k=Q[i];
+ [...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('tn').textContent=`T${i+1}. ${T[i].n}`;$('say').textContent='“'+k.q+'”';$('pic').src=`img/q${i+1}.jpg`;$('pic').alt=k.a;
+ $('ov').innerHTML='';$('qbars').innerHTML='';$('verdict').textContent='Click the intended object.';$('nv').disabled=false;}
+function answer(x,y){if($('nv').disabled)return;const k=Q[t],ok=x===null?!k.p:!!k.p&&near(x,y,k.p);
+ if(!(t in done))done[t]=ok;$('nv').disabled=true;
+ $('ov').innerHTML=(k.p?`<polygon points="${k.p.map(a=>a.join()).join(' ')}" fill="#6cc8ff44" stroke="#6cc8ff" stroke-width="3" vector-effect="non-scaling-stroke"/>`:'')+(x===null?'':mark(x,y));
+ $('verdict').textContent=(ok?'Correct. ':'Incorrect. ')+(k.p?'The target is outlined in blue.':'The intended bowl is out of view, so the correct response is “not visible”.')+' Model success on this track (%):';
+ $('qbars').innerHTML=['GPT-6 Astra max','Claude Opus 5.5 max','Qwen3-VL 235B','Qwen3-VL 8B'].map(n=>bar(n,row(n)[t+2])).join('');
+ const v=Object.values(done);$('score').textContent=`Correct on first attempt: ${v.filter(Boolean).length} of ${v.length}`;}
+$('tabs').innerHTML=T.map((k,i)=>`<button id="t${i+1}" title="${k.n}" aria-label="T${i+1}: ${k.n}">T${i+1}</button>`).join('');
+[...$('tabs').children].forEach((b,i)=>b.onclick=()=>show(i));
+$('stage').onclick=e=>{const r=$('stage').getBoundingClientRect();answer((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)};
+$('stage').onkeydown=e=>{const d={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[e.key];
+ if(d&&!$('nv').disabled){e.preventDefault();cur=cur||[50,50];cur=[Math.min(100,Math.max(0,cur[0]+d[0])),Math.min(100,Math.max(0,cur[1]+d[1]))];$('ov').innerHTML=mark(...cur)}
+ if(e.key==='Enter'&&cur)answer(...cur)};
+$('nv').onclick=()=>answer(null);$('next').onclick=()=>show((t+1)%5);show(1);
+
+$('facts').innerHTML=[['250','scenes'],['1,250','takes'],['5','tracks per scene'],['4','synchronized views'],['12.4','video hours']].map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');
+
+// real model answers; boxes and outlines in percent-like 160x90 units
+const EX=["<figure class=\"ok\"><div class=\"ph\"><img src=\"img/e1.jpg\" alt=\"Forks on a table and in a red cup; the instructor is not pointing\"><svg viewBox=\"0 0 160 90\" aria-hidden=\"true\"><polygon class=\"gt\" points=\"97.5,30.5 97.3,42.8 104.4,42.8 104.9,30.4\"/><rect class=\"pr\" x=\"97.7\" y=\"30.0\" width=\"6.4\" height=\"13.0\"/></svg></div><figcaption><b>✓ T1: correct</b>“Can you pass me the silver fork?”</figcaption></figure><figure class=\"no\"><div class=\"ph\"><img src=\"img/e2.jpg\" alt=\"The instructor points at the fork in the red cup; the model boxes the white fork on the table\"><svg viewBox=\"0 0 160 90\" aria-hidden=\"true\"><polygon class=\"gt\" points=\"97.3,21.2 96.7,39.5 102.9,39.5 104.7,20.3\"/><rect class=\"pr\" x=\"137.7\" y=\"57.2\" width=\"18.7\" height=\"17.2\"/></svg></div><figcaption><b>✗ T2: picked another fork</b>“Can you pass me that fork?”</figcaption></figure>", "<figure class=\"no\"><div class=\"ph\"><img src=\"img/e3.jpg\" alt=\"The instructor points out of the frame; the model boxes the crumpled paper in the executor’s hand\"><svg viewBox=\"0 0 160 90\" aria-hidden=\"true\"><rect class=\"pr\" x=\"109.2\" y=\"28.5\" width=\"35.0\" height=\"54.6\"/></svg></div><figcaption><b>✗ T5: boxed the paper instead</b>“Can you throw the paper in the black bin to the left of you?”</figcaption></figure>", "<figure class=\"ok\"><div class=\"ph\"><img src=\"img/e4.jpg\" alt=\"The instructor points at the closer bowl and the model boxes it\"><svg viewBox=\"0 0 160 90\" aria-hidden=\"true\"><polygon class=\"gt\" points=\"71.5,37.7 64.1,42.0 66.5,49.1 75.5,50.5 81.9,45.2 80.3,38.7\"/><rect class=\"pr\" x=\"64.7\" y=\"38.1\" width=\"15.9\" height=\"13.0\"/></svg></div><figcaption><b>✓ Closer asked: correct</b>“Can you pass me that bowl?”</figcaption></figure><figure class=\"no\"><div class=\"ph\"><img src=\"img/e5.jpg\" alt=\"The instructor points at the farther bowl; the model boxes the closer one\"><svg viewBox=\"0 0 160 90\" aria-hidden=\"true\"><polygon class=\"gt\" points=\"125.3,34.9 121.3,36.9 122.4,43.1 130.7,45.6 134.7,39.7 133.6,35.1\"/><rect class=\"pr\" x=\"56.6\" y=\"49.6\" width=\"17.4\" height=\"13.9\"/></svg></div><figcaption><b>✗ Farther asked: picked closer</b>“Can you hand me that bowl?”</figcaption></figure>"];
+$('find').innerHTML=[
+['VLMs find the object far less often once the instructor points instead of describing it','Success of Claude Opus 5.5 at the highest effort setting (%):',[['T1 language only',94.0],['T2 name + pointing',57.2,1],['T3 context + pointing',56.8,1]]],
+['When the target is out of view, VLMs draw a box anyway','Open-source models report “not visible” for only 0.0% to 25.6% of T5 targets, and three of them never do. Correct responses on T5 (%):',[['GPT-6 Astra max',62.8,1],['Claude Opus 5.5 max',60.4,1],['Qwen3-VL 32B',25.6],['Qwen3-VL 235B',22.8]]],
+['Open-source VLMs lean toward the closer object','Each pair is two T2 takes of the same setup. The instructor asks for the closer object in one take and the farther object in the other. Qwen3-VL 235B (% of pairs):',[['Closer correct',40.6,1],['Farther correct',31.2],['Both correct',10.9]]]
+].map((f,i)=>`<article><div><h3>${f[0]}</h3><p>${f[1]}</p><div class="bars">${f[2].map(b=>bar(...b)).join('')}</div></div><div><div class="exs">${EX[i]}</div><p class="small mute exn">Prediction${i==1?'':'s'} of ${i==1?'Qwen3-VL 32B':'Qwen3-VL 235B'}.</p></div></article>`).join('');
+
+// cameras
+const C=['Executor’s chest (primary evaluation view)','Executor’s head','Instructor’s head','Third person'];
+const cam=i=>{[...$('ctabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('cams').innerHTML=C.map((c,r)=>`<figure><img src="img/row${r}_t${i+1}.jpg" alt="${c} view, track ${i+1}" width="1120" height="630"><figcaption>${c}</figcaption></figure>`).join('')};
+$('ctabs').innerHTML=T.map((k,i)=>`<button id="c${i+1}">T${i+1}</button>`).join('');[...$('ctabs').children].forEach((b,i)=>b.onclick=()=>cam(i));cam(1);
+
+// results
+const H=['Model','T1','T2','T3','T4','T5','Avg.'];let s=7,dir=-1,f=2;
+const draw=()=>{const R=M.filter(m=>f===2||m[1]===f).sort((a,b)=>dir*(s?a[s]-b[s]:a[0].localeCompare(b[0])));
+ $('hd').innerHTML=H.map((h,i)=>{const c=i?i+1:0;return`<th scope="col"${c===s?` aria-sort="${dir<0?'descending':'ascending'}"`:''}><button data-c="${c}">${h}${c===s?(dir<0?' ↓':' ↑'):''}</button></th>`}).join('');
+ const mx=[2,3,4,5,6,7].map(c=>Math.max(...R.map(r=>r[c])));
+ $('tb').innerHTML=R.map(r=>`<tr class="${r[1]?'prop':'open'}"><td>${r[0]}</td>${mx.map((m,i)=>`<td${r[i+2]===m?' class="best"':''}>${r[i+2].toFixed(1)}</td>`).join('')}</tr>`).join('');
+ [...$('filt').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===f))};
+$('filt').innerHTML=[[2,'All models'],[1,'Proprietary'],[0,'Open-source']].map(x=>`<button id="f${x[0]}" data-f="${x[0]}">${x[1]}</button>`).join('');
+$('filt').onclick=e=>{const b=e.target.closest('button');if(b){f=+b.dataset.f;draw()}};
+$('hd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.c;dir=c===s?-dir:(c?-1:1);s=c;draw()};draw();
+
+}
+</script>
+</body>
+</html>
